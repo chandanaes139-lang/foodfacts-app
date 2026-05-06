@@ -6,6 +6,7 @@ A simple React + Vite application to search food items using the OpenFoodFacts A
 
 - Search by food name
 - Display results with product information
+- Draft pull request branch
 - Loading indicator while fetching data
 
 ## Run locally
