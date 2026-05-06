@@ -1,39 +1,53 @@
-import { useState } from "react";
+﻿import { useState } from 'react'
+import Box from '@mui/material/Box'
+import TextField from '@mui/material/TextField'
+import Button from '@mui/material/Button'
+import SearchIcon from '@mui/icons-material/Search'
 
 export default function SearchBar({ onSearch }) {
-  const [query, setQuery] = useState("");
-  const [validationError, setValidationError] = useState("");
+  const [query, setQuery] = useState('')
+  const [validationError, setValidationError] = useState('')
 
-  function handleSubmit(e) {
-    e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault()
 
     if (!query.trim()) {
-      setValidationError("Please enter a food name to search.");
-      return;
+      setValidationError('Please enter a food name.')
+      return
     }
 
     if (query.trim().length < 2) {
-      setValidationError("Search must be at least 2 characters.");
-      return;
+      setValidationError('Search must be at least 2 characters.')
+      return
     }
 
-    setValidationError("");
-    onSearch(query.trim());
+    setValidationError('')
+    onSearch(query.trim())
   }
 
   return (
-    <form onSubmit={handleSubmit} className="search-form">
-      <div className="search-input-wrap">
-        <input
+    <Box component="form" onSubmit={handleSubmit} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+        <TextField
+          fullWidth
+          variant="outlined"
+          placeholder="Search for a food... e.g. banana, oats"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for a food... e.g. banana, oats"
+          error={!!validationError}
+          helperText={validationError}
+          size="medium"
         />
-        <button type="submit">Search</button>
-      </div>
-      {validationError && (
-        <p className="validation-error">{validationError}</p>
-      )}
-    </form>
-  );
+        <Button
+          type="submit"
+          variant="contained"
+          size="large"
+          startIcon={<SearchIcon />}
+          sx={{ px: 3, flexShrink: 0 }}
+        >
+          Search
+        </Button>
+      </Box>
+    </Box>
+  )
 }
