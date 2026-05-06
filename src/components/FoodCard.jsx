@@ -1,6 +1,17 @@
+import { useNavigate } from 'react-router-dom'
+
 export default function FoodCard({ product }) {
+  const navigate = useNavigate()
+
+  const handleClick = () => {
+    navigate(`/product/${product.code}`)
+  }
+
   return (
-    <div style={{ border: "1px solid black", margin: 10, padding: 10 }}>
+    <div 
+      style={{ border: "1px solid black", margin: 10, padding: 10, cursor: 'pointer' }}
+      onClick={handleClick}
+    >
       <h3>{product.product_name}</h3>
       <p>{product.brands}</p>
 

@@ -1,1 +1,9 @@
-// ErrorMessage.jsx - will be filled in next
+function ErrorMessage({ message }) {
+  return (
+    <div className="error-message">
+      <p>⚠️ {message}</p>
+    </div>
+  )
+}
+
+export default ErrorMessage
